@@ -35,7 +35,7 @@ header>*{pointer-events:auto;color:var(--ink)}
 #belt a::before{content:"";position:absolute;left:2px;right:2px;top:21px;height:1px;background:currentColor;opacity:.5}
 #belt a span{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;opacity:0;pointer-events:none}
 #belt a:hover span,#belt a:focus-visible span{opacity:1}
-#box{position:absolute;left:2px;top:20px;width:30px;height:3px;background:currentColor;pointer-events:none}
+#box{position:absolute;left:2px;top:20px;transform:translateX(calc(var(--at,0)*34px));width:30px;height:3px;background:currentColor;pointer-events:none}
 #sim{position:fixed;z-index:3;right:var(--gut);bottom:26px;font-size:14px;opacity:.7;color:var(--ink)}
 #cur{position:fixed;left:-60px;top:-90px;z-index:20;pointer-events:none;overflow:visible;display:none;will-change:transform}
 #cur path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -81,3 +81,27 @@ header>*{pointer-events:auto;color:var(--ink)}
 @media(max-aspect-ratio:9/10) and (max-height:700px){#hero h1{font-size:38px}#hero .card{bottom:22px}#hero .card p{font-size:16px;line-height:1.4}#hero .row{gap:4px 20px;margin-top:14px}#hero .solid{padding:0 18px}}
 
 @media(max-aspect-ratio:9/10){#real .card{grid-template-columns:1fr;align-content:start}#plate{justify-self:stretch;width:100%;aspect-ratio:1}#steps{margin-top:16px}#steps .btn{min-height:50px;font-size:18px;gap:14px}#steps b{font-size:28px;width:20px}#end .row{gap:4px 22px}}
+
+/* ---- phones: the robot fills the screen, words and big buttons sit at the bottom near the thumb, progress runs along the top ---- */
+@media(max-aspect-ratio:9/10){
+ :root{--gut:20px;--low:calc(22px + env(safe-area-inset-bottom))}
+ header{padding:14px var(--gut) 0;gap:0 12px}#brand svg{width:122px}#right{margin-right:-12px}
+ #belt{display:block;grid-column:1/-1;grid-row:2;height:3px;margin-top:8px;border-radius:3px;background:#eef4f726;overflow:hidden;pointer-events:none}#belt a{display:none}
+ #box{left:0;top:0;height:3px;width:calc(100%/var(--n,5));border-radius:3px;background:var(--ice);transform:translateX(calc(var(--at,0)*100%))}
+ #sim{top:80px;right:auto;left:var(--gut);bottom:auto;font-size:12px}
+ .card,#hero .card,.lite .card{top:auto;bottom:var(--low);width:auto;right:var(--gut);text-shadow:none}
+ .card::before{content:'';position:absolute;z-index:-1;inset:-30px calc(var(--gut)*-1) calc(var(--low)*-1);background:linear-gradient(transparent,#07090c 38px);pointer-events:none}
+ h1,h2{font-size:clamp(32px,9.2vw,60px);line-height:1.04}#hero h1{font-size:clamp(40px,12.4vw,88px);line-height:.96}
+ .card p,#hero .card p{font-size:16px;line-height:1.42;margin-top:12px;max-width:none;opacity:.8;text-wrap:pretty}
+ .more{display:none}
+ .big,.card p.big{font-size:27vw;line-height:.8;margin:0 0 20px -.04em!important;opacity:1}.big small{font-size:18px}#beat h2{font-size:26px}
+ .row,#hero .row,#end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+ .row .btn,#hero .row .btn{flex:1 0 auto;white-space:nowrap;justify-content:center;min-height:54px;padding:0 14px;border-radius:8px;font-size:16px;text-decoration:none;text-align:center;line-height:1.15;border:1px solid #eef4f74d;background:#10161c}
+ .row .solid,#hero .row .solid{flex:2 0 auto;background:var(--ink);border-color:var(--ink)}
+ #kinds{gap:4px;margin-top:18px;padding:4px;border-radius:12px;background:#141b22}
+ #kinds .btn{flex:1 1 auto;justify-content:center;min-height:48px;padding:0 6px;border-radius:9px;font-size:16px;font-weight:450;opacity:.7}
+ #kinds [aria-pressed=true]{opacity:1;background:var(--ink);color:#07090c;box-shadow:none}
+ #steps{margin-top:12px}#steps li+li{border-top:1px solid #eef4f71f}#steps .btn{width:100%;min-height:52px;font-size:17px;gap:16px;line-height:1.2}#steps b{flex:none;font-size:28px;width:20px}
+ #lite{top:78px;right:var(--gut);left:auto;font-size:13px}
+}
+@media(max-aspect-ratio:9/10) and (max-width:370px){#kinds .btn{font-size:15px}}
