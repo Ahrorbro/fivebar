@@ -41,3 +41,5 @@ header{top:max(22px,env(safe-area-inset-top))}
  #sim{top:50px;bottom:auto;right:auto;left:var(--pad);font-size:11px}
  #personalize{top:66px;bottom:auto;left:auto;right:var(--pad);height:44px}
 }
+#right{display:flex;align-items:center;gap:18px;pointer-events:auto}#ask{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:4px;background:#eef4f7;color:#07090c;font-size:16px;font-weight:450;text-decoration:none;white-space:nowrap}#ask svg{display:none}#ask:active{opacity:.7}
+@media(max-width:900px){#right{gap:6px}#ask{width:44px;padding:0}#ask span{display:none}#ask svg{display:block}}
